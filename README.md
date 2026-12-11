@@ -59,7 +59,7 @@ One volume, `main`, holding a single file: `proof_key`, the RSA private key `coo
 
 None. Collabora is declared with no dependencies, and Nextcloud declares the dependency in the other direction — a package cannot be both the dependency and the dependent of the same service.
 
-The package still needs Nextcloud to be useful, and reads one thing from it at runtime without declaring it: Nextcloud's bridge address, used to restrict which WOPI host Collabora will serve documents for. That read resolves to nothing when Nextcloud is absent, and the setting is then omitted rather than guessed at.
+Collabora reads Nextcloud's bridge binding at runtime. The WOPI allowlist accepts the bridge hostname and IP at Nextcloud's assigned HTTP port. When that binding is absent, the allowlist is empty.
 
 ## Network Access and Interfaces
 

@@ -37,6 +37,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     extra_params: [
       '--o:ssl.enable=false',
       '--o:ssl.termination=true',
+      '--o:storage.wopi.alias_groups[@mode]=groups',
       // Upstream ships the admin console on with no credentials configured.
       // Nothing here serves it, so it stays off rather than open.
       '--o:admin_console.enable=false',
@@ -45,14 +46,19 @@ export const main = sdk.setupMain(async ({ effects }) => {
   // `server_name` is deliberately left unset. Nextcloud rewrites the absolute
   // URLs out of the discovery document, so what coolwsd derives per request is
   // discarded — and setting it would pin the editor to one address.
-  if (nextcloudAddress) env.aliasgroup1 = `http://${nextcloudAddress}`
+  if (nextcloudAddress) {
+    const port = nextcloudAddress.slice(nextcloudAddress.lastIndexOf(':') + 1)
+    const bridgeIp = await sdk.getOsIp(effects)
+    // Nextcloud may advertise the bridge IP in WOPI callbacks.
+    env.aliasgroup1 = `http://${nextcloudAddress},http://${bridgeIp}:${port}`
+  }
 
   return sdk.Daemons.of(effects).addDaemon('cool', {
     subcontainer: sdk.SubContainer.of(
       effects,
       { imageId: 'collabora' },
       sdk.Mounts.of().mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: 'proof_key',
         mountpoint: '/etc/coolwsd/proof_key',
         readonly: true,
@@ -63,7 +69,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     exec: { command: sdk.useEntrypoint(), env },
     ready: {
       display: i18n('Editor'),
-      fn: async () => {
+      fn: async (signal) => {
         if (!ownAddress)
           return {
             result: 'starting' as const,
@@ -75,7 +81,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         let ready = false
         try {
           const response = await fetch(`http://${ownAddress}/readyz`, {
-            signal: controller.signal,
+            signal: AbortSignal.any([signal, controller.signal]),
           })
           ready = response.status === 200 && (await response.text()) === 'ok'
         } catch {
