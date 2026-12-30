@@ -49,11 +49,15 @@ Configuration reaches `coolwsd` through environment variables, which its `--use-
 
 ## Volume and Data Layout
 
-One volume, `main`, holding a single file: `proof_key`, the RSA private key `coolwsd` signs its WOPI requests with. It is mounted read-only at `/etc/coolwsd/proof_key`, owned by the image user (uid 1001) with mode 0600. Documents live in Nextcloud; nothing else is kept between restarts.
+- `main` holds `proof_key`, the RSA private key `coolwsd` signs its WOPI requests with. It is mounted read-only at `/etc/coolwsd/proof_key`, owned by the image user (uid 1001) with mode 0600.
+- `startos` holds the package's Performance setting and is not mounted in `cool`.
+
+Documents live in Nextcloud.
 
 ## File Models
 
-`proof_key` (`startos/fileModels/proof_key.ts`), a PEM string. Every setting reaches `coolwsd` as an environment variable, derived at daemon start.
+- `proof_key` (`startos/fileModels/proof_key.ts`) is a PEM string.
+- `store.json` (`startos/fileModels/store.json.ts`) persists `prespawnWorkers`. An absent setting leaves Collabora's default in effect.
 
 ## Dependencies
 
@@ -75,7 +79,7 @@ Everything a browser loads from Collabora arrives through Nextcloud, which proxi
 
 Collabora fetches and saves documents over the host bridge, so Nextcloud has to trust that host — the Nextcloud package adds it to `trusted_domains` while a suite is selected. Without it every document opens to an error rather than a blank frame.
 
-There is nothing to configure. Collabora starts as soon as it is installed and needs no address, no certificate and no pairing step of its own.
+No configuration is required. Collabora starts as soon as it is installed and needs no address, no certificate and no pairing step of its own.
 
 Init generates the WOPI proof key (RSA 2048, PKCS#1 PEM) the first time it finds none, on install or on update from a release that had none, and never replaces it afterwards. Collabora publishes the public half in its discovery document and signs every request to Nextcloud with it. Nextcloud's Office app re-fetches discovery when the signatures appear, and rejects any request whose proof does not verify.
 
@@ -83,7 +87,7 @@ The Nextcloud Office (Collabora) app is installed by the **Nextcloud** package w
 
 ## Actions
 
-**Performance** — one optional setting, **Pre-started document workers**: how many document-rendering processes (kits) `coolwsd` keeps started in advance, passed as `--o:num_prespawn_children`. **Collabora default** passes nothing and keeps upstream's own number; 1, 2 or 3 lower it. Each waiting kit holds memory, so a small server used by a few people can choose 1 and give that memory to other services; the first document after a quiet period then opens a little slower. Saving restarts the service with the new value. Stored in `store.json` on the `main` volume.
+**Performance** — controls how many document-rendering processes (kits) `coolwsd` keeps started in advance. A numeric override is passed as `--o:num_prespawn_children`; **Collabora default** omits the override. Changing the effective setting restarts a running daemon, interrupting active editing. Saving an unchanged setting does not restart it, including the first save of **Collabora default**.
 
 Everything else is still derived at runtime: the service takes no credentials and has no address of its own.
 
@@ -103,7 +107,7 @@ A failure that survives the grace period can indicate a forkit failure, lack of 
 
 ## Backups and Restore
 
-The `main` volume is backed up, which carries the proof key. Documents belong to Nextcloud and are captured by Nextcloud's backup; a restored server needs nothing re-entered here.
+Backups include `main` (the proof key) and `startos` (the Performance setting). Documents belong to Nextcloud and are captured by Nextcloud's backup.
 
 ## Limitations and Differences
 
@@ -123,7 +127,8 @@ image: collabora/code
 architectures: [x86_64, aarch64]
 subcontainers: [cool]
 volumes:
-  main: proof_key, store.json # WOPI proof key (mounted at /etc/coolwsd/proof_key); Performance setting
+  main: /etc/coolwsd/proof_key
+  startos: unmounted # store.json
 file_models: [proof_key, store.json]
 startos_managed_env_vars:
   - aliasgroup1

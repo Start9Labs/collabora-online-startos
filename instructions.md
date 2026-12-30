@@ -16,7 +16,7 @@ Because the editor is served from your Nextcloud's own address, it works whereve
 
 Install Nextcloud first — Collabora does nothing without it.
 
-Run Nextcloud's **Office Suite** action and choose Collabora Online. That is the whole setup — Nextcloud installs the app it needs and points itself at this service, and there is nothing to configure here.
+Run Nextcloud's **Office Suite** action and choose Collabora Online. Nextcloud installs the app it needs and points itself at this service. No Collabora setup is required.
 
 Then open any document in Nextcloud Files to check it works.
 
@@ -26,6 +26,6 @@ You never open Collabora directly. In Nextcloud, click a document, spreadsheet o
 
 The **Editor** health check reports whether Collabora can accept another document. If it fails after startup, check the service logs for the reason; closing documents you are no longer using can free capacity.
 
-On a small server, the **Performance** action can lower how many document workers Collabora keeps ready in advance. Choosing 1 frees memory for other services; the first document after a quiet period then opens a little slower.
+Use **Performance** to lower how many document workers Collabora keeps ready in advance. Choosing **1** frees memory for other services, but the first document after an idle period may open more slowly. Change the setting when no one is editing: it restarts a running Collabora service.
 
 Only enable one office app in Nextcloud. If the ONLYOFFICE app is enabled alongside Nextcloud Office (Collabora), Word, Excel and PowerPoint files stop opening in either of them and download instead. Nextcloud's service page will tell you which app to disable.

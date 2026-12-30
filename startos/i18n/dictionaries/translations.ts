@@ -10,6 +10,7 @@ export default {
     5: 'Procesos de documentos preiniciados',
     6: 'Collabora mantiene procesos de documentos iniciados de antemano, para que el siguiente documento se abra al instante. Cada uno ocupa memoria mientras espera. En un servidor pequeño que usan pocas personas, 1 suele bastar; el primer documento tras un rato sin uso puede tardar un poco más en abrirse.',
     7: 'Valor predeterminado de Collabora',
+    8: 'Si Collabora está en ejecución, cambiar este ajuste reinicia el servicio e interrumpe la edición en curso.',
   },
   de_DE: {
     0: 'Editor',
@@ -20,6 +21,7 @@ export default {
     5: 'Vorgestartete Dokumentprozesse',
     6: 'Collabora hält Dokumentprozesse im Voraus gestartet, damit sich das nächste Dokument sofort öffnet. Jeder belegt Arbeitsspeicher, während er wartet. Auf einem kleinen Server, den wenige Personen nutzen, reicht meist 1; das erste Dokument nach einer ruhigen Phase öffnet sich dann etwas langsamer.',
     7: 'Standard von Collabora',
+    8: 'Wenn Collabora läuft, startet eine Änderung dieser Einstellung den Dienst neu und unterbricht laufende Bearbeitungen.',
   },
   pl_PL: {
     0: 'Edytor',
@@ -30,6 +32,7 @@ export default {
     5: 'Wstępnie uruchomione procesy dokumentów',
     6: 'Collabora utrzymuje procesy dokumentów uruchomione z wyprzedzeniem, aby następny dokument otwierał się od razu. Każdy z nich zajmuje pamięć podczas oczekiwania. Na małym serwerze używanym przez kilka osób zwykle wystarcza 1; pierwszy dokument po okresie bezczynności może wtedy otwierać się nieco wolniej.',
     7: 'Domyślne ustawienie Collabora',
+    8: 'Jeśli Collabora jest uruchomiona, zmiana tego ustawienia ponownie uruchomi usługę i przerwie trwającą edycję.',
   },
   fr_FR: {
     0: 'Éditeur',
@@ -40,5 +43,6 @@ export default {
     5: 'Processus de documents prédémarrés',
     6: 'Collabora garde des processus de documents démarrés à l’avance, pour que le document suivant s’ouvre immédiatement. Chacun occupe de la mémoire pendant qu’il attend. Sur un petit serveur utilisé par quelques personnes, 1 suffit généralement ; le premier document après une période calme peut alors s’ouvrir un peu plus lentement.',
     7: 'Valeur par défaut de Collabora',
+    8: 'Si Collabora est en cours d’exécution, la modification de ce réglage redémarre le service et interrompt les sessions d’édition.',
   },
 } satisfies Record<string, LangDict>

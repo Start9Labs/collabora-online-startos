@@ -1,4 +1,4 @@
-import { storeJson } from './fileModels/store.json'
+import { defaultPrespawnWorkers, storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { sdk } from './sdk'
 import {
@@ -33,9 +33,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
     })
     .const()
 
-  // No store.json before the Performance action is first saved: upstream default.
-  const prespawnWorkers =
-    (await storeJson.read((s) => s.prespawnWorkers).const(effects)) ?? 'default'
+  // Saving Collabora default without an override does not restart the service.
+  const prespawnWorkerOverride = await storeJson
+    .read(({ prespawnWorkers }) =>
+      prespawnWorkers === defaultPrespawnWorkers ? null : prespawnWorkers,
+    )
+    .const(effects)
 
   const env: Record<string, string> = {
     DONT_GEN_SSL_CERT: '1',
@@ -46,11 +49,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
       // Upstream ships the admin console on with no credentials configured.
       // Nothing here serves it, so it stays off rather than open.
       '--o:admin_console.enable=false',
-      // Spare kits kept ready for new documents (Performance action). Unset
-      // means upstream's own default.
-      ...(prespawnWorkers === 'default'
+      ...(prespawnWorkerOverride === null
         ? []
-        : [`--o:num_prespawn_children=${prespawnWorkers}`]),
+        : [`--o:num_prespawn_children=${prespawnWorkerOverride}`]),
     ].join(' '),
   }
   // `server_name` is deliberately left unset. Nextcloud rewrites the absolute
