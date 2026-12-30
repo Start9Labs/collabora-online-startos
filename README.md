@@ -83,7 +83,9 @@ The Nextcloud Office (Collabora) app is installed by the **Nextcloud** package w
 
 ## Actions
 
-None. Nothing about this service is configurable: it takes no credentials, has no address of its own, and derives everything it needs at runtime.
+**Performance** — one optional setting, **Pre-started document workers**: how many document-rendering processes (kits) `coolwsd` keeps started in advance, passed as `--o:num_prespawn_children`. **Collabora default** passes nothing and keeps upstream's own number; 1, 2 or 3 lower it. Each waiting kit holds memory, so a small server used by a few people can choose 1 and give that memory to other services; the first document after a quiet period then opens a little slower. Saving restarts the service with the new value. Stored in `store.json` on the `main` volume.
+
+Everything else is still derived at runtime: the service takes no credentials and has no address of its own.
 
 ## Tasks
 
@@ -105,7 +107,7 @@ The `main` volume is backed up, which carries the proof key. Documents belong to
 
 ## Limitations and Differences
 
-1. **No address of its own, and nothing to configure.** Collabora is reachable only through Nextcloud, and there is no way to reach the editor while Nextcloud is stopped. The package has no actions, no tasks and no settings; everything it needs is derived at daemon start.
+1. **No address of its own, and almost nothing to configure.** Collabora is reachable only through Nextcloud, and there is no way to reach the editor while Nextcloud is stopped. The only setting is the optional number of pre-started document workers (**Performance** action); everything else is derived at daemon start.
 2. **The admin console is disabled.** Upstream ships it enabled with no credentials configured. Nothing here serves it and no credential is stored, so it is switched off rather than left open — which also means there is no view of open documents or memory use.
 3. **The image has no shell.** Diagnostics that would normally run a command inside the container are not available.
 4. **Development Edition.** CODE is the freely redistributable edition. Collabora's supported enterprise builds, and the support contract that comes with them, are not what this package ships.
@@ -121,15 +123,15 @@ image: collabora/code
 architectures: [x86_64, aarch64]
 subcontainers: [cool]
 volumes:
-  main: proof_key # WOPI proof key, mounted at /etc/coolwsd/proof_key
-file_models: [proof_key]
+  main: proof_key, store.json # WOPI proof key (mounted at /etc/coolwsd/proof_key); Performance setting
+file_models: [proof_key, store.json]
 startos_managed_env_vars:
   - aliasgroup1
   - extra_params
   - DONT_GEN_SSL_CERT
 dependencies: none
 interfaces: {}
-actions: []
+actions: [performance] # optional: --o:num_prespawn_children
 tasks: []
 health_checks:
   - cool # the daemon id, which is what the check is named

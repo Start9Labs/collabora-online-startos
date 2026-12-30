@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '26.4.7.1.1:0',
+  version: '26.4.7.1.1:1',
   releaseNotes: {
     en_US:
-      'Updated Collabora Online to 26.04.7.1.1. Spreadsheets render faster, presentations play slide transition sounds, a short tour opens the first time you open each kind of document, and edits made while a save is in progress are no longer left unsaved. Upstream changes: https://github.com/CollaboraOnline/online.mirror/compare/cp-26.04.6-2...cp-26.04.7-1',
+      'New Performance action: choose how many document workers Collabora keeps started in advance. Small servers can choose 1 and give the memory back to other services. Nothing changes until you pick a number.',
     es_ES:
-      'Collabora Online se ha actualizado a la versión 26.04.7.1.1. Las hojas de cálculo se muestran más rápido, las presentaciones reproducen los sonidos de transición de diapositivas, se abre un breve recorrido la primera vez que abres cada tipo de documento y los cambios hechos mientras se guarda ya no quedan sin guardar. Cambios del proyecto original: https://github.com/CollaboraOnline/online.mirror/compare/cp-26.04.6-2...cp-26.04.7-1',
+      'Nueva acción Rendimiento: elige cuántos procesos de documentos mantiene Collabora iniciados de antemano. Los servidores pequeños pueden elegir 1 y liberar la memoria para otros servicios. Nada cambia hasta que elijas un número.',
     de_DE:
-      'Collabora Online wurde auf Version 26.04.7.1.1 aktualisiert. Tabellen werden schneller dargestellt, Präsentationen spielen Folienübergangsklänge ab, beim ersten Öffnen jeder Dokumentart erscheint eine kurze Einführung, und Änderungen während eines laufenden Speichervorgangs bleiben nicht mehr ungespeichert. Änderungen im Ursprungsprojekt: https://github.com/CollaboraOnline/online.mirror/compare/cp-26.04.6-2...cp-26.04.7-1',
+      'Neue Aktion „Leistung“: Festlegen, wie viele Dokumentprozesse Collabora im Voraus gestartet hält. Kleine Server können 1 wählen und den Arbeitsspeicher anderen Diensten überlassen. Bis eine Zahl gewählt wird, ändert sich nichts.',
     pl_PL:
-      'Zaktualizowano Collabora Online do wersji 26.04.7.1.1. Arkusze kalkulacyjne wyświetlają się szybciej, prezentacje odtwarzają dźwięki przejść slajdów, przy pierwszym otwarciu każdego rodzaju dokumentu pojawia się krótki przewodnik, a zmiany wprowadzone podczas zapisywania nie pozostają już niezapisane. Zmiany w projekcie źródłowym: https://github.com/CollaboraOnline/online.mirror/compare/cp-26.04.6-2...cp-26.04.7-1',
+      'Nowa akcja Wydajność: wybierz, ile procesów dokumentów Collabora utrzymuje uruchomionych z wyprzedzeniem. Małe serwery mogą wybrać 1 i oddać pamięć innym usługom. Nic się nie zmienia, dopóki nie wybierzesz liczby.',
     fr_FR:
-      'Collabora Online a été mis à jour vers la version 26.04.7.1.1. Les classeurs s’affichent plus vite, les présentations jouent les sons de transition des diapositives, une courte visite guidée s’ouvre la première fois que vous ouvrez chaque type de document, et les modifications faites pendant un enregistrement ne restent plus non enregistrées. Modifications du projet amont : https://github.com/CollaboraOnline/online.mirror/compare/cp-26.04.6-2...cp-26.04.7-1',
+      'Nouvelle action Performances : choisissez combien de processus de documents Collabora garde démarrés à l’avance. Les petits serveurs peuvent choisir 1 et rendre la mémoire aux autres services. Rien ne change tant que vous ne choisissez pas de nombre.',
   },
   migrations: {
     up: async ({ effects }) => {},
